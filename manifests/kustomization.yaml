@@ -10,4 +10,4 @@ resources:
 
 images:
   - name: ghcr.io/orisuniyanu/marketpeak
-    newTag: v1
+    newTag: d185e4bd99c2ed1abf99cbc8659303f63d9bcea6
