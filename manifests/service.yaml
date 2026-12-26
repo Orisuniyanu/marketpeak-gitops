@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketpeak
+  namespace: cicd-app
+  labels:
+    app: marketpeak
+spec:
+  type: ClusterIP
+  selector:
+    app: marketpeak
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP

@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: marketpeak
+  namespace: cicd-app
+  labels:
+    app: marketpeak
+spec:
+  host: marketpeak-cicd-app.apps.iyanu-lab.bludive.test
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: marketpeak
+    weight: 100
+  wildcardPolicy: None

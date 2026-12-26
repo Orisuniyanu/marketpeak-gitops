@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketpeak
+  namespace: cicd-app
+  labels:
+    app: marketpeak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marketpeak
+  template:
+    metadata:
+      labels:
+        app: marketpeak
+    spec:
+      containers:
+        - name: marketpeak
+          image: ghcr.io/orisuniyanu/marketpeak:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP
